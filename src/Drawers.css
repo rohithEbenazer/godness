@@ -1,0 +1,126 @@
+/* Basic reset & layout */
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background-color: #ffffff;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+}
+
+/* Toggle button */
+.drawer-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  padding: 1rem;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Content inside drawer */
+.drawer-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;  /* scroll if many items */
+}
+
+/* Sections */
+.section {
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid #e5e5e5;
+}
+
+/* First section no border-top */
+.section.top {
+  margin-top: 0;
+  border-top: none;
+}
+
+/* Items */
+.item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.item:hover {
+  background-color: #f5f5f5;
+}
+
+.item svg {
+  font-size: 1.4rem;
+}
+
+.item span {
+  margin-left: 1rem;
+  white-space: nowrap;
+  transition: opacity 0.3s ease, margin 0.3s ease;
+}
+
+/* Desktop expanded */
+.drawer {
+  width: 240px;  /* width similar to WhatsApp Web */
+}
+
+.drawer-collapsed-desktop {
+  width: 72px;   /* small width for icons only */
+}
+
+.drawer-collapsed-desktop .item {
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+.drawer-collapsed-desktop .item span {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Mobile behavior */
+@media (max-width: 600px) {
+  .drawer {
+    transform: translateX(-100%);
+    width: 240px;
+  }
+  .drawer-open-mobile {
+    transform: translateX(0);
+  }
+  .drawer-hidden-mobile {
+    transform: translateX(-100%);
+  }
+  /* make sure toggle button always visible */
+  .drawer-toggle {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1100;
+    background-color: #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  }
+}
+
+/* Optional: style scrollbar for drawer content */
+.drawer-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.drawer-content::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+.drawer-content::-webkit-scrollbar-thumb {
+  background-color: #c1c1c1;
+  border-radius: 3px;
+}

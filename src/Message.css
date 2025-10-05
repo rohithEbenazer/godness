@@ -1,0 +1,21 @@
+.messagecontainer{
+    color: aquamarine;
+    border:1px solid black;
+    display: flex;
+    flex-grow: 1;
+    
+    
+}
+.begin{
+    display: flex;
+    flex-direction: row;
+    border:1px solid black;
+    width:100%;
+    height: 70px;
+
+}
+@media (max-width: 900px){
+    .messagecontainer{
+        display: none !important;
+    }
+}

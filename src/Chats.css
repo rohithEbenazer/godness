@@ -1,0 +1,58 @@
+/*chats.css*/
+.chatscontainer{
+margin-left:55px;
+border:1px solid black;
+max-height:100vh;
+padding:10px;
+display:flex;
+flex-direction: column;
+gap:18px;
+flex:1;
+max-width:585px;
+overflow-y: hidden;
+padding-bottom: 0px;
+
+
+
+}
+.chattop{
+    display:flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.chatfilter{
+    display: flex;
+    flex-direction: row;
+    gap:30px;
+}
+.searchcontainer{
+    display:flex;
+    flex-direction: row;
+    gap:5px;
+    border:1px solid black;
+    padding:3px;
+    align-items:top;
+    justify-content: start;
+     
+   
+}
+.searchcontainer:focus-within{
+ border-bottom: 2px solid green ;
+}
+.searchcontainer input{
+    outline:none;
+    border:none;
+}
+.searchcontainer svg{
+    outline:none;
+    border:none;
+    font-size: small;
+}
+.inputtag:hover{
+    cursor:text;
+}
+.scroll{
+    border: 1px solid green;
+    max-height: 100%;
+    overflow-y: scroll;
+}
